@@ -7,10 +7,10 @@ spring:
   application:
     name: civishield-backend
 
+
   data:
     mongodb:
-      uri: mongodb://localhost:27017/civishield
-      database: civishield
+      uri: ${MONGODB_URI}
       auto-index-creation: true
 
   jackson:
