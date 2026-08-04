@@ -1,0 +1,89 @@
+server:
+  port: 8079
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: civishield-backend
+
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/civishield
+      database: civishield
+      auto-index-creation: true
+
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  frontend-url: http://localhost:5173
+
+  jwt:
+    secret: civishield-local-demo-secret-change-before-public-use-2026
+    access-token-expiration-ms: 3600000
+    refresh-token-expiration-ms: 604800000
+    issuer: civishield-backend
+
+  ai-service:
+    enabled: true
+    base-url: http://127.0.0.1:8000
+    predict-endpoint: /predict
+    timeout-ms: 5000
+
+  cors:
+    allowed-origins:
+      - http://localhost:3000
+      - http://localhost:5173
+      - http://localhost:8080
+
+  leak-detection:
+    leak-score-threshold: 0.61
+    critical-threshold: 0.81
+    safe-max-risk: 30
+    check-max-risk: 60
+    warning-max-risk: 80
+    flow-check-deviation-percent: 20
+    flow-warning-deviation-percent: 30
+    flow-critical-deviation-percent: 50
+    piezo-safe-max: 20
+    piezo-check-max: 50
+    piezo-warning-max: 80
+    piezo-raw-max: 1024
+    sound-pulse-ratio: 0.10
+    sound-frequent-ratio: 0.40
+    sound-continuous-ratio: 0.80
+    sound-sample-size: 10
+    vibration-safe-max: 0.20
+    vibration-check-max: 0.50
+    vibration-warning-max: 1.00
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+  endpoint:
+    health:
+      show-details: when_authorized
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+
+logging:
+  level:
+    root: INFO
+    com.civishield.backend: DEBUG
+    org.springframework.security: INFO
+
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
