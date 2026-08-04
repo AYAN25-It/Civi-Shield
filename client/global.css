@@ -1,0 +1,198 @@
+/** @import must precede all other statements */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    --background: 210 40% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 40% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 40% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 198 100% 45%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 98%;
+    --secondary-foreground: 210 40% 6%;
+
+    --muted: 220 20% 40%;
+    --muted-foreground: 210 40% 80%;
+
+    --accent: 198 100% 45%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 30% 20%;
+    --input: 220 30% 20%;
+    --ring: 198 100% 45%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 210 40% 8%;
+
+    --sidebar-foreground: 210 40% 90%;
+
+    --sidebar-primary: 210 40% 6%;
+
+    --sidebar-primary-foreground: 198 100% 45%;
+
+    --sidebar-accent: 198 100% 45%;
+
+    --sidebar-accent-foreground: 210 40% 98%;
+
+    --sidebar-border: 220 30% 20%;
+
+    --sidebar-ring: 198 100% 45%;
+
+    --smart-dark: 210 40% 8%;
+    --smart-light: 220 40% 12%;
+    --cyan: 198 100% 45%;
+    --status-green: 120 100% 40%;
+    --status-yellow: 45 100% 45%;
+    --status-red: 0 84.2% 60.2%;
+  }
+
+  :root:not(.dark) {
+    --background: 0 0% 95%;
+    --foreground: 210 40% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 40% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 40% 10%;
+
+    --primary: 198 100% 45%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 98%;
+    --secondary-foreground: 210 40% 10%;
+
+    --muted: 210 20% 85%;
+    --muted-foreground: 210 10% 40%;
+
+    --accent: 198 100% 45%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 20% 85%;
+    --input: 210 20% 85%;
+    --ring: 198 100% 45%;
+
+    --sidebar-background: 210 20% 97%;
+
+    --sidebar-foreground: 210 40% 30%;
+
+    --sidebar-primary: 210 20% 90%;
+
+    --sidebar-primary-foreground: 198 100% 45%;
+
+    --sidebar-accent: 198 100% 45%;
+
+    --sidebar-accent-foreground: 210 40% 98%;
+
+    --sidebar-border: 210 20% 85%;
+
+    --sidebar-ring: 198 100% 45%;
+
+    --smart-dark: 210 20% 90%;
+    --smart-light: 210 20% 97%;
+    --cyan: 198 100% 45%;
+    --status-green: 120 100% 40%;
+    --status-yellow: 45 100% 45%;
+    --status-red: 0 84.2% 60.2%;
+  }
+
+  .dark {
+    --background: 210 40% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 40% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 40% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 198 100% 45%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 98%;
+    --secondary-foreground: 210 40% 6%;
+
+    --muted: 220 20% 40%;
+    --muted-foreground: 210 40% 80%;
+
+    --accent: 198 100% 45%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 30% 20%;
+    --input: 220 30% 20%;
+    --ring: 198 100% 45%;
+    --sidebar-background: 210 40% 8%;
+    --sidebar-foreground: 210 40% 90%;
+    --sidebar-primary: 210 40% 6%;
+    --sidebar-primary-foreground: 198 100% 45%;
+    --sidebar-accent: 198 100% 45%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 220 30% 20%;
+    --sidebar-ring: 198 100% 45%;
+    --smart-dark: 210 40% 8%;
+    --smart-light: 220 40% 12%;
+    --cyan: 198 100% 45%;
+    --status-green: 120 100% 40%;
+    --status-yellow: 45 100% 45%;
+    --status-red: 0 84.2% 60.2%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: hsl(var(--background));
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+}
