@@ -17,9 +17,9 @@ export default defineConfig({
     },
   },
 
-  build: {
-    outDir: "dist/spa",
-  },
+build: {
+  outDir: "dist",
+},
 
   plugins: [react()],
 
