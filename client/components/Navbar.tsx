@@ -4,7 +4,7 @@ import { apiService, type FullSystemSummary } from "@/services/api";
 import { Notification } from "@/services/types";
 import jsPDF from "jspdf";
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8079").replace(/\/$/, "");
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "https://civi-shield.onrender.com").replace(/\/$/, "");
 
 if (typeof document !== "undefined") {
   const id = "navbar-v4";
